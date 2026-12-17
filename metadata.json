@@ -1,0 +1,6 @@
+{
+  "name": "PayFlow Lab — Paiements en ligne & POS Enterprise",
+  "description": "Guide visuel interactif et simulateur complet des paiements par carte Visa et Mastercard en ligne, relié à l'architecture du module Payment Gateway de POS Enterprise.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
