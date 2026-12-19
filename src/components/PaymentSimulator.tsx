@@ -154,10 +154,10 @@ export const PaymentSimulator: React.FC<PaymentSimulatorProps> = ({
   return (
     <section
       id="simulateur"
-      className="py-16 lg:py-20 bg-white border-b border-[#E5E9F0]"
+      className="py-10 sm:py-14 lg:py-20 bg-white border-b border-[#E5E9F0]"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-7 sm:mb-10">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-[#475569] mb-2">
               Section 2 · Simulateur interactif
@@ -165,7 +165,7 @@ export const PaymentSimulator: React.FC<PaymentSimulatorProps> = ({
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] [text-wrap:balance]">
               Comment se déroule une commande en ligne ?
             </h2>
-            <p className="mt-3 text-base text-[#475569] leading-relaxed">
+            <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
               Testez le parcours d’achat d’un ordinateur avec <span className="font-medium text-[#0F172A]">Visa</span> ou <span className="font-medium text-[#0F172A]">Mastercard</span>, changez le scénario et observez les échanges entre chaque acteur.
             </p>
           </div>
@@ -244,9 +244,9 @@ export const PaymentSimulator: React.FC<PaymentSimulatorProps> = ({
         </div>
 
         {/* Two-Zone Sandbox */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
           {/* Left Zone: Interactive Visual Flow Stage */}
-          <div className="lg:col-span-7 bg-[#F7F8FA] border border-[#E5E9F0] rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div className="lg:col-span-7 min-w-0 bg-[#F7F8FA] border border-[#E5E9F0] rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5E9F0]">
                 <div className="text-xs text-[#475569]">
@@ -267,7 +267,7 @@ export const PaymentSimulator: React.FC<PaymentSimulatorProps> = ({
                   <button
                     type="button"
                     onClick={handleTogglePlay}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 text-xs font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {isPlaying ? (
                       <>
@@ -289,7 +289,7 @@ export const PaymentSimulator: React.FC<PaymentSimulatorProps> = ({
                     }}
                     disabled={stepIndex === 0}
                     aria-label="Étape précédente"
-                    className="p-1.5 text-[#334155] bg-white border border-[#E5E9F0] rounded-lg hover:bg-[#F1F5F9] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="p-2 sm:p-1.5 text-[#334155] bg-white border border-[#E5E9F0] rounded-lg hover:bg-[#F1F5F9] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -301,7 +301,7 @@ export const PaymentSimulator: React.FC<PaymentSimulatorProps> = ({
                     }}
                     disabled={isCompleted}
                     aria-label="Étape suivante"
-                    className="p-1.5 text-[#334155] bg-white border border-[#E5E9F0] rounded-lg hover:bg-[#F1F5F9] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="p-2 sm:p-1.5 text-[#334155] bg-white border border-[#E5E9F0] rounded-lg hover:bg-[#F1F5F9] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -309,7 +309,7 @@ export const PaymentSimulator: React.FC<PaymentSimulatorProps> = ({
                     type="button"
                     onClick={handleReset}
                     aria-label="Réinitialiser la simulation"
-                    className="p-1.5 text-[#334155] bg-white border border-[#E5E9F0] rounded-lg hover:bg-[#F1F5F9] cursor-pointer"
+                    className="p-2 sm:p-1.5 text-[#334155] bg-white border border-[#E5E9F0] rounded-lg hover:bg-[#F1F5F9] cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -317,7 +317,7 @@ export const PaymentSimulator: React.FC<PaymentSimulatorProps> = ({
               </div>
 
               {/* 6-Actor Interactive Diagram */}
-              <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+              <div className="mt-5 sm:mt-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
                 {PAYMENT_ACTORS.map((actor) => {
                   const Icon = NODE_ICONS[actor.id];
                   const isSource = currentStep.from === actor.id;
@@ -330,7 +330,7 @@ export const PaymentSimulator: React.FC<PaymentSimulatorProps> = ({
                   return (
                     <div
                       key={actor.id}
-                      className={`rounded-xl p-3.5 border transition-all duration-200 ${
+                      className={`rounded-xl p-3 sm:p-3.5 border transition-all duration-200 min-w-0 ${
                         isTarget
                           ? 'bg-white border-[#1D4ED8] shadow-[0_6px_18px_rgba(29,78,216,0.12)]'
                           : isSource
@@ -422,30 +422,30 @@ export const PaymentSimulator: React.FC<PaymentSimulatorProps> = ({
           </div>
 
           {/* Right Zone: Step Explanation & Technical Exchange */}
-          <div className="lg:col-span-5 bg-white border border-[#E5E9F0] rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-3 text-xs text-[#64748B] mb-2">
+          <div className="lg:col-span-5 min-w-0 bg-white border border-[#E5E9F0] rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B] mb-2">
                 <span>Scénario : {scenario.label}</span>
                 <span className="font-mono">{scenario.httpHint}</span>
               </div>
 
-              <h3 className="font-display text-xl font-bold text-[#0F172A]">
+              <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F172A]">
                 {currentStep.step}. {currentStep.title}
               </h3>
 
-              <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
+              <p className="mt-2.5 sm:mt-3 text-sm sm:text-[15px] leading-relaxed text-[#334155]">
                 {currentStep.description}
               </p>
 
               {/* Technical Payload Box */}
               <div className="mt-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] overflow-hidden">
-                <div className="px-4 py-2.5 bg-[#F1F5F9] border-b border-[#E2E8F0] flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#334155]">
+                <div className="px-4 py-2.5 bg-[#F1F5F9] border-b border-[#E2E8F0] flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-[#334155] truncate">
                     {currentStep.payloadTitle}
                   </span>
-                  <span className="font-mono text-[11px] text-[#64748B]">JSON</span>
+                  <span className="font-mono text-[11px] text-[#64748B] shrink-0">JSON</span>
                 </div>
-                <pre className="p-4 text-xs font-mono text-[#0F172A] overflow-x-auto leading-relaxed tabular-nums">
+                <pre className="p-3.5 sm:p-4 text-[11px] sm:text-xs font-mono text-[#0F172A] overflow-x-auto whitespace-pre-wrap break-words sm:whitespace-pre leading-relaxed tabular-nums">
                   {JSON.stringify(currentStep.payload, null, 2)}
                 </pre>
               </div>

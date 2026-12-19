@@ -233,11 +233,12 @@ const detectBrandFromNumber = (num: string): 'Visa' | 'Mastercard' | 'Amex' | 'u
   return 'unknown';
 };
 
-const renderManualLogo = (id: ManualPaymentMethod, className = 'h-4 w-auto') => {
+const renderManualLogo = (id: ManualPaymentMethod, className = 'h-7 w-auto') => {
   if (id === 'moncash') return <MoncashLogo className={className} />;
   if (id === 'natcash') return <NatcashLogo className={className} />;
-  if (id === 'sogebank_gds' || id === 'sogebank_us') return <SogebankLogo className={className} />;
-  if (id === 'unibank_us') return <UnibankLogo className={className} />;
+  if (id === 'sogebank_gds') return <SogebankLogo variant="gds" className={className} />;
+  if (id === 'sogebank_us') return <SogebankLogo variant="usd" className={className} />;
+  if (id === 'unibank_us') return <UnibankLogo variant="usd" className={className} />;
   return <ZelleLogo className={className} />;
 };
 
@@ -396,10 +397,10 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
   return (
     <section
       id="boutique"
-      className="py-16 lg:py-20 bg-[#F7F8FA] border-b border-[#E5E9F0]"
+      className="py-10 sm:py-14 lg:py-20 bg-[#F7F8FA] border-b border-[#E5E9F0]"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7 sm:mb-10">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-[#475569] mb-2">
               Expérience réelle · Caisse e-commerce & paiements locaux
@@ -407,7 +408,7 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] [text-wrap:balance]">
               Testez une vraie page de paiement en ligne
             </h2>
-            <p className="mt-3 text-base text-[#475569] leading-relaxed">
+            <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
               Choisissez un moyen de paiement international (<span className="font-medium text-[#0F172A]">Visa, Mastercard, Amex, PayPal, Apple Pay, Google Pay</span>) ou local (<span className="font-medium text-[#0F172A]">Moncash, Natcash, Sogebank, Unibank, Zelle</span>) avec conversion automatique HTG/USD.
             </p>
           </div>
@@ -426,19 +427,19 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
         </div>
 
         <div className="bg-white border border-[#E5E9F0] rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
-          <div className="bg-[#F8FAFC] border-b border-[#E5E9F0] px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="bg-[#F8FAFC] border-b border-[#E5E9F0] px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2 font-medium text-[#0F172A]">
-              <Lock className="w-3.5 h-3.5 text-[#047857]" />
+              <Lock className="w-3.5 h-3.5 text-[#047857] shrink-0" />
               <span>TechStore · Paiement sécurisé</span>
             </div>
-            <span className="font-mono text-[#64748B]">
+            <span className="font-mono text-[11px] sm:text-xs text-[#64748B] truncate max-w-full">
               checkout.pos-enterprise.demo/payer
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Column: Product & Order Summary */}
-            <div className="lg:col-span-5 bg-[#F8FAFC] p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#E5E9F0] flex flex-col justify-between">
+            <div className="lg:col-span-5 min-w-0 bg-[#F8FAFC] p-4 sm:p-6 lg:p-8 border-b lg:border-b-0 lg:border-r border-[#E5E9F0] flex flex-col justify-between">
               <div>
                 <h3 className="font-display text-sm font-bold text-[#0F172A] mb-5">
                   Récapitulatif de votre commande
@@ -455,13 +456,13 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
                     <p className="text-xs text-[#64748B] mt-0.5">
                       16 Go RAM · SSD 512 Go · Garantie 2 ans
                     </p>
-                    <div className="mt-3 flex items-center justify-between">
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                       <div className="inline-flex items-center bg-white border border-[#E2E8F0] rounded-lg">
                         <button
                           type="button"
                           onClick={() => handleQuantityChange(-1)}
                           aria-label="Réduire la quantité"
-                          className="p-1.5 text-[#475569] hover:text-[#0F172A] cursor-pointer"
+                          className="min-w-[36px] min-h-[36px] sm:min-w-[30px] sm:min-h-[30px] flex items-center justify-center text-[#475569] hover:text-[#0F172A] cursor-pointer"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
@@ -472,40 +473,40 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
                           type="button"
                           onClick={() => handleQuantityChange(1)}
                           aria-label="Augmenter la quantité"
-                          className="p-1.5 text-[#475569] hover:text-[#0F172A] cursor-pointer"
+                          className="min-w-[36px] min-h-[36px] sm:min-w-[30px] sm:min-h-[30px] flex items-center justify-center text-[#475569] hover:text-[#0F172A] cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
                       </div>
-                      <span className="font-mono text-sm font-semibold text-[#0F172A] tabular-nums">
+                      <span className="font-mono text-sm font-semibold text-[#0F172A] tabular-nums whitespace-nowrap">
                         {totalAmount.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} USD
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="py-5 space-y-2.5 text-sm border-b border-[#E5E9F0]">
-                  <div className="flex items-center justify-between text-[#475569]">
+                <div className="py-4 sm:py-5 space-y-2.5 text-sm border-b border-[#E5E9F0]">
+                  <div className="flex items-center justify-between gap-3 text-[#475569]">
                     <span>Sous-total (USD)</span>
-                    <span className="font-mono tabular-nums">
+                    <span className="font-mono tabular-nums whitespace-nowrap">
                       {totalAmount.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} USD
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-[#475569]">
+                  <div className="flex items-center justify-between gap-3 text-[#475569]">
                     <span>Livraison standard</span>
                     <span className="font-medium text-[#047857]">Gratuite</span>
                   </div>
                   {selectedManualMethod && (
-                    <div className="flex items-center justify-between text-[#475569]">
-                      <span>Taux ({selectedManualMethod.name})</span>
-                      <span className="font-mono text-xs text-[#0F172A] tabular-nums">
+                    <div className="flex items-center justify-between gap-3 text-[#475569]">
+                      <span className="truncate">Taux ({selectedManualMethod.name})</span>
+                      <span className="font-mono text-xs text-[#0F172A] tabular-nums whitespace-nowrap">
                         {selectedManualMethod.rateLabel}
                       </span>
                     </div>
                   )}
-                  <div className="flex items-center justify-between text-[#0F172A] font-bold pt-2">
+                  <div className="flex items-baseline justify-between gap-3 text-[#0F172A] font-bold pt-2">
                     <span>Total à payer</span>
-                    <span className="font-mono text-lg text-[#1D4ED8] tabular-nums">
+                    <span className="font-mono text-base sm:text-lg text-[#1D4ED8] tabular-nums whitespace-nowrap">
                       {formattedConvertedTotal}
                     </span>
                   </div>
@@ -513,8 +514,8 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
 
                 {/* Live visual bank card preview */}
                 {paymentMethod === 'card' && (
-                  <div className="mt-6 rounded-xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#1E3A8A] p-5 text-white shadow-md">
-                    <div className="flex items-center justify-between mb-6">
+                  <div className="mt-5 sm:mt-6 rounded-xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#1E3A8A] p-4 sm:p-5 text-white shadow-md">
+                    <div className="flex items-center justify-between mb-5 sm:mb-6">
                       <div className="w-9 h-6 rounded bg-[#FDE68A]/85 border border-[#F59E0B]/40" />
                       <div className="bg-white rounded px-1.5 py-0.5 flex items-center">
                         {detectedBrand === 'Mastercard' ? (
@@ -526,10 +527,10 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
                         )}
                       </div>
                     </div>
-                    <p className="font-mono text-base sm:text-lg tracking-[0.14em] tabular-nums">
+                    <p className="font-mono text-sm sm:text-lg tracking-[0.08em] sm:tracking-[0.14em] tabular-nums whitespace-nowrap overflow-hidden text-ellipsis">
                       {cardNumber || '•••• •••• •••• ••••'}
                     </p>
-                    <div className="mt-5 flex items-end justify-between text-[11px] text-slate-300">
+                    <div className="mt-4 sm:mt-5 flex items-end justify-between text-[11px] text-slate-300">
                       <div className="min-w-0 pr-3">
                         <p className="text-[10px] text-slate-400">Titulaire</p>
                         <p className="font-medium text-white truncate uppercase mt-0.5">
@@ -550,7 +551,9 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
                 {selectedManualMethod && (
                   <div className="mt-6 bg-white border border-[#E2E8F0] rounded-xl p-5 space-y-3">
                     <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E5E9F0]">
-                      {renderManualLogo(selectedManualMethod.id, 'h-5 w-auto')}
+                      <div className="h-9 flex items-center">
+                        {renderManualLogo(selectedManualMethod.id, 'h-9 max-w-[120px] w-auto')}
+                      </div>
                       <span className="font-mono text-xs font-medium text-[#475569] tabular-nums">
                         {selectedManualMethod.rateLabel}
                       </span>
@@ -601,9 +604,9 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
             </div>
 
             {/* Right Column: Real Interactive Checkout Form */}
-            <div className="lg:col-span-7 p-6 sm:p-8">
+            <div className="lg:col-span-7 min-w-0 p-4 sm:p-6 lg:p-8">
               {checkoutState === 'processing' && (
-                <div className="h-full min-h-[420px] flex flex-col items-center justify-center text-center py-10">
+                <div className="h-full min-h-[280px] sm:min-h-[420px] flex flex-col items-center justify-center text-center py-8 sm:py-10">
                   <Loader2 className="w-10 h-10 text-[#1D4ED8] animate-spin mb-4" />
                   <h3 className="font-display text-lg font-bold text-[#0F172A]">
                     Traitement du paiement en cours
@@ -891,17 +894,17 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
                         <button
                           type="button"
                           onClick={() => setPaymentMethod('card')}
-                          className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                          className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 min-w-0 ${
                             paymentMethod === 'card'
                               ? 'border-[#1D4ED8] bg-[#EFF6FF]/60 ring-1 ring-[#1D4ED8]'
                               : 'border-[#E2E8F0] bg-white hover:border-[#CBD5E1]'
                           }`}
                         >
-                          <div className="flex items-center gap-1">
-                            <VisaLogo className="h-3.5 w-auto" />
-                            <MastercardLogo className="h-3.5 w-auto" />
+                          <div className="flex items-center gap-1 max-w-full overflow-hidden">
+                            <VisaLogo className="h-3.5 w-auto shrink-0" />
+                            <MastercardLogo className="h-3.5 w-auto shrink-0" />
                           </div>
-                          <span className="text-xs font-semibold text-[#0F172A]">
+                          <span className="text-xs font-semibold text-[#0F172A] truncate">
                             Carte bancaire
                           </span>
                         </button>
@@ -909,14 +912,14 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
                         <button
                           type="button"
                           onClick={() => setPaymentMethod('paypal')}
-                          className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                          className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 min-w-0 ${
                             paymentMethod === 'paypal'
                               ? 'border-[#1D4ED8] bg-[#EFF6FF]/60 ring-1 ring-[#1D4ED8]'
                               : 'border-[#E2E8F0] bg-white hover:border-[#CBD5E1]'
                           }`}
                         >
-                          <PayPalLogo className="h-4 w-auto" />
-                          <span className="text-xs font-semibold text-[#0F172A]">
+                          <PayPalLogo className="h-4 max-w-full w-auto" />
+                          <span className="text-xs font-semibold text-[#0F172A] truncate">
                             PayPal
                           </span>
                         </button>
@@ -924,14 +927,14 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
                         <button
                           type="button"
                           onClick={() => setPaymentMethod('applepay')}
-                          className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                          className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 min-w-0 ${
                             paymentMethod === 'applepay'
                               ? 'border-[#1D4ED8] bg-[#EFF6FF]/60 ring-1 ring-[#1D4ED8]'
                               : 'border-[#E2E8F0] bg-white hover:border-[#CBD5E1]'
                           }`}
                         >
-                          <ApplePayLogo className="h-4 w-auto" />
-                          <span className="text-xs font-semibold text-[#0F172A]">
+                          <ApplePayLogo className="h-4 max-w-full w-auto" />
+                          <span className="text-xs font-semibold text-[#0F172A] truncate">
                             Apple Pay
                           </span>
                         </button>
@@ -939,14 +942,14 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
                         <button
                           type="button"
                           onClick={() => setPaymentMethod('googlepay')}
-                          className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                          className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 min-w-0 ${
                             paymentMethod === 'googlepay'
                               ? 'border-[#1D4ED8] bg-[#EFF6FF]/60 ring-1 ring-[#1D4ED8]'
                               : 'border-[#E2E8F0] bg-white hover:border-[#CBD5E1]'
                           }`}
                         >
-                          <GooglePayLogo className="h-4 w-auto" />
-                          <span className="text-xs font-semibold text-[#0F172A]">
+                          <GooglePayLogo className="h-4 max-w-full w-auto" />
+                          <span className="text-xs font-semibold text-[#0F172A] truncate">
                             Google Pay
                           </span>
                         </button>
@@ -965,20 +968,20 @@ export const RealCheckoutDemo: React.FC<RealCheckoutDemoProps> = ({
                               key={method.id}
                               type="button"
                               onClick={() => setPaymentMethod(method.id)}
-                              className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1.5 ${
+                              className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1.5 min-w-0 ${
                                 isSelected
                                   ? 'border-[#1D4ED8] bg-[#EFF6FF]/60 ring-1 ring-[#1D4ED8]'
                                   : 'border-[#E2E8F0] bg-white hover:border-[#CBD5E1]'
                               }`}
                             >
-                              <div className="flex items-center justify-between gap-2">
-                                {renderManualLogo(method.id, 'h-4 w-auto')}
+                              <div className="h-7 flex items-center justify-start max-w-full overflow-hidden">
+                                {renderManualLogo(method.id, 'h-7 max-w-[88px] w-auto')}
                               </div>
-                              <div>
-                                <p className="text-xs font-bold text-[#0F172A] leading-tight">
+                              <div className="min-w-0">
+                                <p className="text-xs font-bold text-[#0F172A] leading-tight truncate">
                                   {method.name}
                                 </p>
-                                <p className="text-[11px] font-mono text-[#64748B] tabular-nums mt-0.5">
+                                <p className="text-[11px] font-mono text-[#64748B] tabular-nums mt-0.5 truncate">
                                   {method.rateLabel}
                                 </p>
                               </div>

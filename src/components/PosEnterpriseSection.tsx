@@ -36,23 +36,23 @@ export const PosEnterpriseSection: React.FC = () => {
   return (
     <>
       {/* Section 5: Architecture POS Enterprise */}
-      <section id="pos-enterprise" className="py-16 lg:py-20 border-b border-[#E5E9F0]">
+      <section id="pos-enterprise" className="py-10 sm:py-14 lg:py-20 border-b border-[#E5E9F0]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
+          <div className="max-w-2xl mb-7 sm:mb-10">
             <p className="text-xs font-medium text-[#475569] mb-2">
               Section 5 · Application concrète
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] [text-wrap:balance]">
               Comment cela doit fonctionner dans POS Enterprise
             </h2>
-            <p className="mt-3 text-base text-[#475569] leading-relaxed">
+            <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
               Votre logiciel doit disposer d’un module spécialisé appelé <span className="font-semibold text-[#0F172A]">Payment Gateway Integration</span>. Sélectionnez un module ci-dessous pour voir sur quelle couche de l’architecture il opère.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Left: 5-Layer Logical Architecture Stack */}
-            <div className="lg:col-span-5 bg-white border border-[#E5E9F0] rounded-2xl p-6">
+            <div className="lg:col-span-5 min-w-0 bg-white border border-[#E5E9F0] rounded-2xl p-4 sm:p-6">
               <div className="flex items-center justify-between text-xs text-[#64748B] mb-5">
                 <span className="font-semibold text-[#0F172A]">Architecture logique</span>
                 <span>5 couches</span>
@@ -102,7 +102,7 @@ export const PosEnterpriseSection: React.FC = () => {
             </div>
 
             {/* Right: 8 Recommended Modules Interactive Table */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
+            <div className="lg:col-span-7 min-w-0 flex flex-col gap-6">
               <div className="bg-white border border-[#E5E9F0] rounded-2xl overflow-hidden">
                 <div className="px-5 py-4 border-b border-[#E5E9F0] flex items-center justify-between">
                   <h3 className="font-display text-base font-bold text-[#0F172A]">
@@ -208,16 +208,16 @@ export const PosEnterpriseSection: React.FC = () => {
       </section>
 
       {/* Section 6: Visa & Mastercard vs Prestataire vs Banque acquéreuse */}
-      <section className="py-16 lg:py-20 bg-white border-b border-[#E5E9F0]">
+      <section className="py-10 sm:py-14 lg:py-20 bg-white border-b border-[#E5E9F0]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
+          <div className="max-w-2xl mb-7 sm:mb-10">
             <p className="text-xs font-medium text-[#475569] mb-2">
               Section 6 · Clarification essentielle
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] [text-wrap:balance]">
               Visa et Mastercard sont-ils eux-mêmes les prestataires ?
             </h2>
-            <p className="mt-3 text-base text-[#475569] leading-relaxed">
+            <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
               Pas exactement. Ce sont principalement des réseaux de paiement. Pour accepter leurs cartes sur un site, une entreprise passe généralement par un prestataire de paiement et une banque acquéreuse.
             </p>
           </div>
@@ -272,11 +272,11 @@ export const PosEnterpriseSection: React.FC = () => {
       </section>
 
       {/* Section 7: Recommandation & Prochaine étape */}
-      <section className="py-16 lg:py-20">
+      <section className="py-10 sm:py-14 lg:py-20">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white border border-[#E5E9F0] rounded-2xl p-6 sm:p-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-7">
+          <div className="bg-white border border-[#E5E9F0] rounded-2xl p-5 sm:p-8 lg:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              <div className="lg:col-span-7 min-w-0">
                 <p className="text-xs font-medium text-[#475569] mb-2">
                   Section 7 · Recommandation d’architecture
                 </p>
@@ -295,7 +295,7 @@ export const PosEnterpriseSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 bg-[#F7F8FA] border border-[#E5E9F0] rounded-xl p-6">
+              <div className="lg:col-span-5 min-w-0 bg-[#F7F8FA] border border-[#E5E9F0] rounded-xl p-5 sm:p-6">
                 <h3 className="font-display text-base font-bold text-[#0F172A]">
                   Prochaine étape : Cahier des charges technique
                 </h3>
@@ -324,11 +324,11 @@ export const PosEnterpriseSection: React.FC = () => {
                 {showSpecPreview && (
                   <div className="mt-5 pt-4 border-t border-[#E5E9F0] space-y-3">
                     {SPEC_PREVIEW_SECTIONS.map((sec) => (
-                      <div key={sec.title}>
+                      <div key={sec.title} className="min-w-0">
                         <p className="text-xs font-semibold text-[#0F172A]">
                           {sec.title}
                         </p>
-                        <p className="text-xs font-mono text-[#475569] mt-0.5 leading-relaxed">
+                        <p className="text-xs font-mono text-[#475569] mt-0.5 leading-relaxed break-words">
                           {sec.items}
                         </p>
                       </div>

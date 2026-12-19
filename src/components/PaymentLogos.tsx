@@ -1,4 +1,11 @@
 import React from 'react';
+import moncashImg from '../assets/logos/moncash.svg';
+import natcashImg from '../assets/logos/natcash.svg';
+import sogebankGdsImg from '../assets/logos/sogebank-gds.svg';
+import sogebankUsdImg from '../assets/logos/sogebank-usd.svg';
+import unibankGdsImg from '../assets/logos/unibank-gds.svg';
+import unibankUsdImg from '../assets/logos/unibank-usd.svg';
+import zelleUsdImg from '../assets/logos/zelle-usd.svg';
 
 interface LogoProps {
   className?: string;
@@ -162,185 +169,50 @@ export const GooglePayLogo: React.FC<LogoProps> = ({ className = 'h-5 w-auto' })
   </svg>
 );
 
-export const MoncashLogo: React.FC<LogoProps> = ({ className = 'h-5 w-auto' }) => (
-  <svg
-    viewBox="0 0 92 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="MonCash"
-    role="img"
-  >
-    <rect x="0.5" y="2" width="20" height="20" rx="5" fill="#E11D2E" />
-    <path
-      d="M5.5 15.5V8.8l3.2 4.1 3.2-4.1v6.7"
-      stroke="#FFFFFF"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <circle cx="16.2" cy="7.5" r="1.4" fill="#FFFFFF" />
-    <text
-      x="25"
-      y="16.2"
-      fill="#111827"
-      fontSize="12.5"
-      fontWeight="800"
-      fontFamily="system-ui, -apple-system, sans-serif"
-      letterSpacing="-0.3"
-    >
-      Mon
-    </text>
-    <text
-      x="52.5"
-      y="16.2"
-      fill="#E11D2E"
-      fontSize="12.5"
-      fontWeight="800"
-      fontFamily="system-ui, -apple-system, sans-serif"
-      letterSpacing="-0.3"
-    >
-      Cash
-    </text>
-  </svg>
+export const MoncashLogo: React.FC<LogoProps> = ({ className = 'h-7 w-auto' }) => (
+  <img
+    src={moncashImg}
+    alt="MonCash by Digicel"
+    className={`object-contain rounded-sm ${className}`}
+  />
 );
 
-export const NatcashLogo: React.FC<LogoProps> = ({ className = 'h-5 w-auto' }) => (
-  <svg
-    viewBox="0 0 92 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="NatCash"
-    role="img"
-  >
-    <rect x="0.5" y="2" width="20" height="20" rx="5" fill="#0066B3" />
-    <path
-      d="M6 15.5V8.5l6.5 7V8.5"
-      stroke="#FFFFFF"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M15.2 7.2c1.2 1 1.8 2.4 1.8 4.8"
-      stroke="#F97316"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    />
-    <text
-      x="25"
-      y="16.2"
-      fill="#0066B3"
-      fontSize="12.5"
-      fontWeight="800"
-      fontFamily="system-ui, -apple-system, sans-serif"
-      letterSpacing="-0.3"
-    >
-      Nat
-    </text>
-    <text
-      x="47.5"
-      y="16.2"
-      fill="#F97316"
-      fontSize="12.5"
-      fontWeight="800"
-      fontFamily="system-ui, -apple-system, sans-serif"
-      letterSpacing="-0.3"
-    >
-      Cash
-    </text>
-  </svg>
+export const NatcashLogo: React.FC<LogoProps> = ({ className = 'h-7 w-auto' }) => (
+  <img
+    src={natcashImg}
+    alt="NatCash"
+    className={`object-contain rounded-sm ${className}`}
+  />
 );
 
-export const SogebankLogo: React.FC<LogoProps> = ({ className = 'h-5 w-auto' }) => (
-  <svg
-    viewBox="0 0 102 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="Sogebank"
-    role="img"
-  >
-    <rect x="0.5" y="2" width="20" height="20" rx="3" fill="#004B87" />
-    <rect x="4" y="5.5" width="13" height="13" rx="1.5" stroke="#FFFFFF" strokeWidth="1.5" />
-    <path d="M4.5 12h12" stroke="#FFFFFF" strokeWidth="1.5" />
-    <path d="M10.5 6v12" stroke="#93C5FD" strokeWidth="1.2" />
-    <text
-      x="25"
-      y="16"
-      fill="#004B87"
-      fontSize="11.2"
-      fontWeight="800"
-      fontFamily="system-ui, -apple-system, sans-serif"
-      letterSpacing="0.3"
-    >
-      SOGEBANK
-    </text>
-  </svg>
+export const SogebankLogo: React.FC<LogoProps & { variant?: 'gds' | 'usd' }> = ({
+  className = 'h-7 w-auto',
+  variant = 'gds',
+}) => (
+  <img
+    src={variant === 'usd' ? sogebankUsdImg : sogebankGdsImg}
+    alt={variant === 'usd' ? 'Sogebank USD' : 'Sogebank GDS'}
+    className={`object-contain rounded-sm ${className}`}
+  />
 );
 
-export const UnibankLogo: React.FC<LogoProps> = ({ className = 'h-5 w-auto' }) => (
-  <svg
-    viewBox="0 0 96 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="Unibank"
-    role="img"
-  >
-    <rect x="0.5" y="2" width="20" height="20" rx="3" fill="#0053A0" />
-    <path
-      d="M6.2 7.5v5.3a4.3 4.3 0 0 0 8.6 0V7.5"
-      stroke="#FFFFFF"
-      strokeWidth="2.1"
-      strokeLinecap="round"
-    />
-    <path d="M5 17.5h11" stroke="#CA8A4B" strokeWidth="1.8" strokeLinecap="round" />
-    <text
-      x="25"
-      y="16"
-      fill="#0053A0"
-      fontSize="11.5"
-      fontWeight="800"
-      fontFamily="system-ui, -apple-system, sans-serif"
-      letterSpacing="0.3"
-    >
-      UNIBANK
-    </text>
-  </svg>
+export const UnibankLogo: React.FC<LogoProps & { variant?: 'gds' | 'usd' }> = ({
+  className = 'h-7 w-auto',
+  variant = 'usd',
+}) => (
+  <img
+    src={variant === 'gds' ? unibankGdsImg : unibankUsdImg}
+    alt={variant === 'gds' ? 'Unibank GDS' : 'Unibank USD'}
+    className={`object-contain rounded-sm ${className}`}
+  />
 );
 
-export const ZelleLogo: React.FC<LogoProps> = ({ className = 'h-5 w-auto' }) => (
-  <svg
-    viewBox="0 0 68 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="Zelle"
-    role="img"
-  >
-    <rect x="0.5" y="2" width="20" height="20" rx="5" fill="#6D1ED4" />
-    <path d="M10.5 5.2v2.2M10.5 16.6v2.2" stroke="#FFFFFF" strokeWidth="1.7" strokeLinecap="round" />
-    <path
-      d="M6.8 8h7.4l-7.4 8h7.4"
-      stroke="#FFFFFF"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <text
-      x="25"
-      y="16.4"
-      fill="#6D1ED4"
-      fontSize="13.5"
-      fontWeight="800"
-      fontFamily="system-ui, -apple-system, sans-serif"
-      letterSpacing="-0.2"
-    >
-      zelle
-    </text>
-  </svg>
+export const ZelleLogo: React.FC<LogoProps> = ({ className = 'h-6 w-auto' }) => (
+  <img
+    src={zelleUsdImg}
+    alt="Zelle USD"
+    className={`object-contain ${className}`}
+  />
 );
 
 export const CardBadge: React.FC<{
@@ -359,7 +231,7 @@ export const CardBadge: React.FC<{
   className?: string;
 }> = ({ brand, className = '' }) => (
   <span
-    className={`inline-flex items-center justify-center bg-white border border-[#E2E8F0] rounded-md px-2 py-1 shrink-0 ${className}`}
+    className={`inline-flex items-center justify-center bg-white border border-[#E2E8F0] rounded-md px-2 py-1 h-7 shrink-0 ${className}`}
   >
     {brand === 'Visa' && <VisaLogo className="h-3.5 w-auto" />}
     {brand === 'Mastercard' && <MastercardLogo className="h-4 w-auto" />}
@@ -367,10 +239,10 @@ export const CardBadge: React.FC<{
     {brand === 'PayPal' && <PayPalLogo className="h-4 w-auto" />}
     {brand === 'ApplePay' && <ApplePayLogo className="h-4 w-auto" />}
     {brand === 'GooglePay' && <GooglePayLogo className="h-4 w-auto" />}
-    {brand === 'Moncash' && <MoncashLogo className="h-4 w-auto" />}
-    {brand === 'Natcash' && <NatcashLogo className="h-4 w-auto" />}
-    {brand === 'Sogebank' && <SogebankLogo className="h-4 w-auto" />}
-    {brand === 'Unibank' && <UnibankLogo className="h-4 w-auto" />}
+    {brand === 'Moncash' && <MoncashLogo className="h-5 w-auto" />}
+    {brand === 'Natcash' && <NatcashLogo className="h-5 w-auto" />}
+    {brand === 'Sogebank' && <SogebankLogo className="h-5 w-auto" variant="gds" />}
+    {brand === 'Unibank' && <UnibankLogo className="h-5 w-auto" variant="usd" />}
     {brand === 'Zelle' && <ZelleLogo className="h-4 w-auto" />}
   </span>
 );

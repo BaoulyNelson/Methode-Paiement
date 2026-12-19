@@ -28,16 +28,16 @@ export const FinancialStagesSection: React.FC<FinancialStagesSectionProps> = ({
   const feeShare = amount > 0 ? (feeAmount / amount) * 100 : 0;
 
   return (
-    <section id="etapes" className="py-16 lg:py-20 border-b border-[#E5E9F0]">
+    <section id="etapes" className="py-10 sm:py-14 lg:py-20 border-b border-[#E5E9F0]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10">
+        <div className="max-w-2xl mb-7 sm:mb-10">
           <p className="text-xs font-medium text-[#475569] mb-2">
             Section 3 · Cycle financier
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] [text-wrap:balance]">
             Les quatre étapes financières à ne pas confondre
           </h2>
-          <p className="mt-3 text-base text-[#475569] leading-relaxed">
+          <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
             C’est la partie la plus importante à maîtriser lors du développement d’un logiciel de paiement : une autorisation réussie n’est pas encore un versement reçu.
           </p>
         </div>
@@ -79,16 +79,16 @@ export const FinancialStagesSection: React.FC<FinancialStagesSectionProps> = ({
         </div>
 
         {/* Active Stage Detail + Interactive Fee Calculator */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-6 bg-white border border-[#E5E9F0] rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+          <div className="lg:col-span-6 min-w-0 bg-white border border-[#E5E9F0] rounded-2xl p-5 sm:p-7 flex flex-col justify-between">
             <div>
               <p className="text-xs font-medium text-[#1D4ED8] mb-1">
                 {selectedStage.number} · {selectedStage.englishTitle}
               </p>
-              <h3 className="font-display text-xl font-bold text-[#0F172A]">
+              <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F172A]">
                 Point clé : {selectedStage.title}
               </h3>
-              <p className="mt-3 text-sm sm:text-[15px] text-[#334155] leading-relaxed">
+              <p className="mt-2.5 sm:mt-3 text-sm sm:text-[15px] text-[#334155] leading-relaxed">
                 {selectedStage.keyDistinction}
               </p>
             </div>
@@ -108,7 +108,7 @@ export const FinancialStagesSection: React.FC<FinancialStagesSectionProps> = ({
           </div>
 
           {/* Interactive Exemple chiffré */}
-          <div className="lg:col-span-6 bg-white border border-[#E5E9F0] rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div className="lg:col-span-6 min-w-0 bg-white border border-[#E5E9F0] rounded-2xl p-5 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h3 className="font-display text-lg font-bold text-[#0F172A]">
